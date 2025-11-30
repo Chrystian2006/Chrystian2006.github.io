@@ -1,0 +1,344 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nintendo eShop</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      background-color: #ff8000;
+      height: 100vh;
+      color: white;
+      padding-top: 1rem;
+    }
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      width: 100%;
+      padding: 10px 20px;
+      font-size: 1rem;
+    }
+    .sidebar button:hover, .sidebar button.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    .content {
+      padding: 2rem;
+    }
+    .header {
+      background-color: #ffa500;
+      color: white;
+      padding: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Tarjetas de juegos */
+    .game-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      flex: 0 0 auto;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .game-card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Hover */
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .category-content {
+      display: none;
+    }
+    .category-content.active {
+      display: flex;
+      gap: 20px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    /* Resultados de búsqueda */
+    .search-results {
+      display: flex;
+      gap: 20px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .category-content.active,
+      .search-results {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      .game-card {
+        width: calc(50% - 24px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Nintendo eShop</div>
+
+  <div class="container-fluid">
+    <div class="row">
+      
+      <!-- Sidebar -->
+      <div class="col-md-3 sidebar">
+        <button class="active" onclick="showCategory('Lanzamientos Recientes')">Lanzamientos Recientes</button>
+        <button onclick="showCategory('Destacados')">Destacados</button>
+        <button onclick="showCategory('Ofertas Actuales')">Ofertas Actuales</button>
+        <button onclick="showCategory('Los más vendidos')">Los más vendidos</button>
+        <button onclick="showCategory('Próximamente')">Próximamente</button>
+        <button onclick="showCategory('Nintendo Switch Online')">Nintendo Switch Online</button>
+        <button onclick="showCategory('Canjear Código')">Canjear Código</button>
+        <button onclick="showCategory('Buscar')">Buscar</button>
+      </div>
+
+      <!-- Content -->
+      <div class="col-md-9 content">
+        <h2 id="category-title">Lanzamientos Recientes</h2>
+
+        <!-- Lanzamientos Recientes -->
+        <div id="Lanzamientos Recientes" class="category-content active">
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 8.56.55 PM.jpeg" alt="Sonic Racing">
+            <p>Sonic Racing: Crossworlds</p>
+            <p class="price">MX$ 1,399.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 8.57.50 PM.jpeg" alt="Hollow Knight Silksong">
+            <p>Hollow Knight: Silksong</p>
+            <p class="price">MX$ 227.99</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 8.58.01 PM.jpeg" alt="Bubsy">
+            <p>Bubsy in: The Purrfect Collection</p>
+            <p class="price">MX$ 227.99</p>
+          </div>
+        </div>
+
+        <!-- Destacados -->
+        <div id="Destacados" class="category-content">
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 9.51.35 PM.jpeg" alt="Mario Wonder">
+            <p>Super Mario Bros. Wonder</p>
+            <p class="price">MX$ 1,399.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.02.41 PM.jpeg" alt="Donkey Kong Country">
+            <p>Donkey Kong Country Returns HD</p>
+            <p class="price">MX$ 1,399.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.02.41 PM (1).jpeg" alt="Kirby">
+            <p>Kirby and the Forgotten Land</p>
+            <p class="price">MX$ 1,399.00</p>
+          </div>
+        </div>
+
+        <!-- Ofertas Actuales -->
+        <div id="Ofertas Actuales" class="category-content">
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.19.30 PM.jpeg" alt="CTR">
+            <p>Crash Team Racing Nitro-Fueled</p>
+            <p class="price">MX$ 499.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.19.30 PM (1).jpeg" alt="Spyro™">
+            <p>Spyro Reignited Trilogy</p>
+            <p class="price">MX$ 499.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.24.56 PM.jpeg" alt="Rayman Legends">
+            <p>Rayman Legends Edición Definitiva</p>
+            <p class="price">MX$ 299.00</p>
+          </div>
+        </div>
+
+        <!-- Los más vendidos -->
+        <div id="Los más vendidos" class="category-content">
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.39.17 PM.jpeg" alt="Minecraft">
+            <p>Minecraft para Nintendo Switch</p>
+            <p class="price">MX$ 499.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.39.17 PM (1).jpeg" alt="Cuphead & DLC">
+            <p>Cuphead & The Delicious Last Course</p>
+            <p class="price">MX$ 471.50</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 10.39.17 PM (2).jpeg" alt="FNAF">
+            <p>Five Nights at Freddy's</p>
+            <p class="price">MX$ 154.99</p>
+          </div>
+        </div>
+
+        <!-- Próximamente -->
+        <div id="Próximamente" class="category-content">
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 11.07.06 PM.jpeg" alt="Mario Galaxy 1 + 2">
+            <p>Super Mario Galaxy + Super Mario Galaxy 2</p>
+            <p class="price">MX$ 1,599.00</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 11.07.06 PM (1).jpeg" alt="MOUSE">
+            <p>MOUSE: Detective Roedor</p>
+            <p class="price">MX$ Por determinar</p>
+          </div>
+          <div class="game-card">
+            <img src="img/WhatsApp Image 2025-09-25 at 11.07.06 PM (2).jpeg" alt="FNAF: Secret of the Mimic">
+            <p>Five Nights at Freddy's: Secret of the Mimic</p>
+            <p class="price">MX$ 399.00</p>
+          </div>
+        </div>
+
+        <!-- Nintendo Switch Online -->
+        <div id="Nintendo Switch Online" class="category-content">
+          <div class="d-flex align-items-center justify-content-between p-4 w-100" style="background-color: #ff0000; border-radius: 10px; color: white;">
+            <img src="img/WhatsApp Image 2025-09-26 at 12.08.16 AM (1).jpeg" alt="Nintendo Switch Online" style="height:80px;">
+            <div class="text-center flex-grow-1">
+              <h3 class="fw-bold mb-1">Nintendo Switch Online</h3>
+              <p class="mb-0">¡Contrata ahora y desbloquea<br>recompensas exclusivas!</p>
+            </div>
+            <img src="img/pngimg.com - mario_PNG52.png" alt="Mario" style="height:150px;">
+          </div>
+        </div>
+
+        <!-- Canjear Código -->
+        <div id="Canjear Código" class="category-content">
+          <div class="w-100">
+            <h4>Introduce tu código de 16 dígitos:</h4>
+            <input id="codigoInput" type="text" class="form-control my-3" placeholder="Ejemplo: 1D3C5S7O9D1D3C5D" maxlength="16">
+            <button class="btn btn-primary" onclick="canjearCodigo()">Canjear</button>
+            <p class="small mt-2 text-muted">El código correcto: <code>1D3C5S7O9D1D3C5D</code></p>
+          </div>
+        </div>
+
+        <!-- Buscar -->
+        <div id="Buscar" class="category-content">
+          <div class="w-100">
+            <h4>Busca tu juego:</h4>
+            <input id="buscarInput" type="text" class="form-control my-3" placeholder="Escribe un nombre o palabra clave (ej. Mario, Super, Hollow)">
+            <button class="btn btn-success" onclick="buscarJuego()">Buscar</button>
+            <div id="resultadosBusqueda" class="mt-3"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Script -->
+  <script>
+    function showCategory(category) {
+      document.getElementById('category-title').textContent = category;
+      document.querySelectorAll('.category-content').forEach(cat => cat.classList.remove('active'));
+      const selected = document.getElementById(category);
+      if (selected) selected.classList.add('active');
+      document.querySelectorAll('.sidebar button').forEach(btn => btn.classList.remove('active'));
+      const clicked = Array.from(document.querySelectorAll('.sidebar button')).find(btn => btn.textContent === category);
+      if (clicked) clicked.classList.add('active');
+      const resDiv = document.getElementById('resultadosBusqueda');
+      if (resDiv) resDiv.innerHTML = '';
+    }
+
+    // --- CANJEAR CÓDIGO ---
+    function canjearCodigo() {
+      const codigo = document.getElementById('codigoInput').value.trim();
+      if (codigo === "1D3C5S7O9D1D3C5D") {
+        alert("¡Felicidades! Has adquirido: Kirby and the Forgotten Land 🎉");
+      } else {
+        alert("Código inválido. Intenta nuevamente.");
+      }
+    }
+
+    // LISTA DE JUEGOS PARA EL BUSCADOR (incluye Próximamente)
+    const juegos = [
+      { nombre: "Sonic Racing: Crossworlds", imagen: "img/WhatsApp Image 2025-09-25 at 8.56.55 PM.jpeg", precio: "MX$ 1,399.00" },
+      { nombre: "Hollow Knight: Silksong", imagen: "img/WhatsApp Image 2025-09-25 at 8.57.50 PM.jpeg", precio: "MX$ 227.99" },
+      { nombre: "Bubsy in: The Purrfect Collection", imagen: "img/WhatsApp Image 2025-09-25 at 8.58.01 PM.jpeg", precio: "MX$ 227.99" },
+      { nombre: "Super Mario Bros. Wonder", imagen: "img/WhatsApp Image 2025-09-25 at 9.51.35 PM.jpeg", precio: "MX$ 1,399.00" },
+      { nombre: "Donkey Kong Country Returns HD", imagen: "img/WhatsApp Image 2025-09-25 at 10.02.41 PM.jpeg", precio: "MX$ 1,399.00" },
+      { nombre: "Kirby and the Forgotten Land", imagen: "img/WhatsApp Image 2025-09-25 at 10.02.41 PM (1).jpeg", precio: "MX$ 1,399.00" },
+      { nombre: "Crash Team Racing Nitro-Fueled", imagen: "img/WhatsApp Image 2025-09-25 at 10.19.30 PM.jpeg", precio: "MX$ 499.00" },
+      { nombre: "Spyro Reignited Trilogy", imagen: "img/WhatsApp Image 2025-09-25 at 10.19.30 PM (1).jpeg", precio: "MX$ 499.00" },
+      { nombre: "Rayman Legends Edición Definitiva", imagen: "img/WhatsApp Image 2025-09-25 at 10.24.56 PM.jpeg", precio: "MX$ 299.00" },
+      { nombre: "Minecraft para Nintendo Switch", imagen: "img/WhatsApp Image 2025-09-25 at 10.39.17 PM.jpeg", precio: "MX$ 499.00" },
+      { nombre: "Cuphead & The Delicious Last Course", imagen: "img/WhatsApp Image 2025-09-25 at 10.39.17 PM (1).jpeg", precio: "MX$ 471.50" },
+      { nombre: "Five Nights at Freddy's", imagen: "img/WhatsApp Image 2025-09-25 at 10.39.17 PM (2).jpeg", precio: "MX$ 154.99" },
+      // Ahora añadidos los de Próximamente
+      { nombre: "Super Mario Galaxy + Super Mario Galaxy 2", imagen: "img/WhatsApp Image 2025-09-25 at 11.07.06 PM.jpeg", precio: "MX$ 1,599.00" },
+      { nombre: "MOUSE: Detective Roedor", imagen: "img/WhatsApp Image 2025-09-25 at 11.07.06 PM (1).jpeg", precio: "MX$ Por determinar" },
+      { nombre: "Five Nights at Freddy's: Secret of the Mimic", imagen: "img/WhatsApp Image 2025-09-25 at 11.07.06 PM (2).jpeg", precio: "MX$ 399.00" }
+    ];
+
+    // BUSCADOR
+    function buscarJuego() {
+      const query = document.getElementById('buscarInput').value.trim().toLowerCase();
+      const divResultados = document.getElementById('resultadosBusqueda');
+      if (!query) {
+        divResultados.innerHTML = "<p class='text-muted'>Escribe una palabra clave para buscar (ej. Mario, Super, Hollow).</p>";
+        return;
+      }
+      const resultados = juegos.filter(j => j.nombre.toLowerCase().includes(query));
+      if (resultados.length > 0) {
+        divResultados.innerHTML = `<div class="search-results">
+          ${resultados.map(j => `
+            <div class="game-card">
+              <img src="${j.imagen}" alt="${j.nombre}">
+              <p>${j.nombre}</p>
+              <p class="price">${j.precio}</p>
+            </div>
+          `).join('')}
+        </div>`;
+      } else {
+        divResultados.innerHTML = "<p class='text-danger'>No se encontraron resultados.</p>";
+      }
+    }
+
+    // Enter en buscador
+    const buscarInput = document.getElementById('buscarInput');
+    if (buscarInput) {
+      buscarInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          buscarJuego();
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
